@@ -22,9 +22,7 @@ import {
   Trash2, 
   User,
   FileText,
-  Shield,
-  Database,
-  UserPlus
+  Shield
 } from "lucide-react";
 import HealthRecordForm from "@/components/health-record-form";
 import MedicationForm from "@/components/medication-form";
@@ -169,14 +167,6 @@ export default function Dashboard() {
   // Export functions
   const exportPDF = () => {
     window.open('/api/export/pdf', '_blank');
-  };
-
-  const exportJSON = () => {
-    window.open('/api/export/json', '_blank');
-  };
-
-  const exportCSV = () => {
-    window.open('/api/export/csv', '_blank');
   };
 
   if (authLoading || !user) {
@@ -672,7 +662,7 @@ export default function Dashboard() {
           <TabsContent value="export" className="space-y-6">
             <h2 className="text-2xl font-bold text-foreground">Data Management</h2>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Card className="glass-card border-border">
                 <CardHeader>
                   <CardTitle className="flex items-center space-x-2">
@@ -682,7 +672,7 @@ export default function Dashboard() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground mb-4">
-                    Download your complete health history as a formatted PDF document.
+                    Download your complete health history as a formatted PDF document perfect for sharing with healthcare providers.
                   </p>
                   <Button 
                     onClick={exportPDF}
@@ -691,52 +681,6 @@ export default function Dashboard() {
                   >
                     <Download className="w-4 h-4 mr-2" />
                     Generate PDF Report
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="glass-card border-border">
-                <CardHeader>
-                  <CardTitle className="flex items-center space-x-2">
-                    <Database className="w-5 h-5 text-accent" />
-                    <span>JSON Export</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    Export your data in JSON format for backup or integration with other systems.
-                  </p>
-                  <Button 
-                    onClick={exportJSON}
-                    variant="outline"
-                    className="w-full"
-                    data-testid="button-export-json"
-                  >
-                    <Download className="w-4 h-4 mr-2" />
-                    Download JSON
-                  </Button>
-                </CardContent>
-              </Card>
-
-              <Card className="glass-card border-border">
-                <CardHeader>
-                  <CardTitle className="flex items-center space-x-2">
-                    <FileText className="w-5 h-5 text-green-500" />
-                    <span>CSV Export</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    Export your data in CSV format for spreadsheet analysis or sharing.
-                  </p>
-                  <Button 
-                    onClick={exportCSV}
-                    variant="outline"
-                    className="w-full"
-                    data-testid="button-export-csv"
-                  >
-                    <Download className="w-4 h-4 mr-2" />
-                    Download CSV
                   </Button>
                 </CardContent>
               </Card>

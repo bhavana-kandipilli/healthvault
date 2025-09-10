@@ -105,10 +105,18 @@ export default function MedicationForm({ medication, onSuccess }: MedicationForm
 
   const onSubmit = (data: any) => {
     setIsSubmitting(true);
+    
+    // Convert empty date strings to null for database compatibility
+    const processedData = {
+      ...data,
+      startDate: data.startDate || null,
+      endDate: data.endDate || null,
+    };
+    
     if (medication) {
-      updateMutation.mutate(data);
+      updateMutation.mutate(processedData);
     } else {
-      createMutation.mutate(data);
+      createMutation.mutate(processedData);
     }
   };
 
