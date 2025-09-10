@@ -22,7 +22,8 @@ import {
   Trash2, 
   User,
   FileText,
-  Shield
+  Shield,
+  Database
 } from "lucide-react";
 import HealthRecordForm from "@/components/health-record-form";
 import MedicationForm from "@/components/medication-form";
